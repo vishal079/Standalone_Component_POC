@@ -1,0 +1,14 @@
+<section class="container py-4">
+  <a routerLink="/products" class="btn btn-link mb-3">← Back to products</a>
+  <div *ngIf="product; else notFound" class="card">
+    <div class="card-body">
+      <h2 class="card-title">{{ product.name }}</h2>
+      <p class="card-text">{{ product.description }}</p>
+      <p class="fw-bold">Price: {{ product.price | currency:'USD' }}</p>
+      <button class="btn btn-success">Add to cart</button>
+    </div>
+  </div>
+  <ng-template #notFound>
+    <div class="alert alert-warning">Product not found.</div>
+  </ng-template>
+</section>
